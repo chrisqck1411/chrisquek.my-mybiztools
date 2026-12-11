@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>MyBizTools | Free Malaysian Business Tools</title>
-  <meta name="description" content="Free Malaysia-focused business tools: SST and profit margin calculator with 5-sen cash rounding. More SME and PDF tools in development. Everything runs in your browser." />
+  <meta name="description" content="Free Malaysia-focused business tools: SST and profit margin calculator with 5-sen cash rounding. Everything runs in your browser." />
   <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#151B23" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0D1117" media="(prefers-color-scheme: dark)" />
   <link rel="canonical" href="https://mybiztools.chrisquek.my/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://mybiztools.chrisquek.my/" />
@@ -16,7 +16,7 @@
   <script src="theme-init.js"></script>
   <link rel="preload" href="plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="plus-jakarta-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=20261211a" />
 </head>
 <body>
 
@@ -31,9 +31,6 @@
       <div class="header-actions">
         <button type="button" class="btn" data-action="open-modal" data-modal="securityModal" aria-label="Data privacy and FAQ">
           <i data-icon="shield-check"></i><span class="btn-label">Data privacy &amp; FAQ</span>
-        </button>
-        <button type="button" class="btn" data-action="open-modal" data-modal="kopiModal" aria-label="Support MyBizTools">
-          <i data-icon="heart"></i><span class="btn-label">Support MyBizTools</span>
         </button>
         <div class="theme-toggle" role="group" aria-label="Colour theme">
           <button type="button" data-action="set-theme" data-theme-value="light" aria-pressed="true" aria-label="Light theme">
@@ -64,17 +61,6 @@
               <button type="button" class="link-btn" data-action="open-modal" data-modal="securityModal">How this works</button>
             </p>
           </div>
-          <div class="search">
-            <label for="toolSearch" class="sr-only">Search tools</label>
-            <i data-icon="search"></i>
-            <input id="toolSearch" type="search" autocomplete="off" placeholder="Search tools, e.g. SST or PDF" />
-          </div>
-        </div>
-
-        <div class="tabs" role="group" aria-label="Filter by category">
-          <button type="button" class="tab" data-action="set-category" data-cat="all" aria-pressed="true">All tools</button>
-          <button type="button" class="tab" data-action="set-category" data-cat="finance" aria-pressed="false">MY Finance &amp; SST</button>
-          <button type="button" class="tab" data-action="set-category" data-cat="pdf" aria-pressed="false">Document &amp; PDF</button>
         </div>
       </div>
 
@@ -83,8 +69,6 @@
 
       <div class="wrap layout">
         <div class="main-col">
-
-          <p id="noResults" class="panel empty-note" hidden>No tools match your search. Try a different word, or choose "All tools".</p>
 
           <section class="suite-section" data-suite="finance" aria-labelledby="suiteA">
             <h2 id="suiteA" class="section-label">Finance &amp; SST</h2>
@@ -103,75 +87,16 @@
                   <a href="#sst-calculator" class="link-strong">Open tool <i data-icon="arrow-right" data-size="16"></i></a>
                 </div>
               </article>
-
-              <article class="card tool-card" data-cat="finance"
-                data-name="sales report generator excel csv sst myr summary">
-                <div class="card-top">
-                  <span class="icon-tile" aria-hidden="true"><i data-icon="chart" data-size="20"></i></span>
-                  <span class="chip">In development</span>
-                </div>
-                <div>
-                  <h3>Sales Report Generator</h3>
-                  <p>Enter transactions or load an Excel or CSV sheet to get a sales summary with MYR and SST breakdowns.</p>
-                </div>
-                <div class="card-foot"><span class="soon"><i data-icon="clock" data-size="16"></i> Coming soon</span></div>
-              </article>
             </div>
-          </section>
-
-          <section class="suite-section" data-suite="pdf" aria-labelledby="suiteB">
-            <h2 id="suiteB" class="section-label">Documents &amp; PDF</h2>
-            <div class="card-grid">
-              <article class="card tool-card" data-cat="pdf" data-name="merge pdf combine join documents">
-                <div class="card-top">
-                  <span class="icon-tile" aria-hidden="true"><i data-icon="files" data-size="20"></i></span>
-                  <span class="chip">In development</span>
-                </div>
-                <div>
-                  <h3>Merge PDF</h3>
-                  <p>Combine several PDFs into one file, right in your browser.</p>
-                </div>
-                <div class="card-foot"><span class="soon"><i data-icon="clock" data-size="16"></i> Coming soon</span></div>
-              </article>
-
-              <article class="card tool-card" data-cat="pdf" data-name="split extract pdf pages separate">
-                <div class="card-top">
-                  <span class="icon-tile" aria-hidden="true"><i data-icon="scissors" data-size="20"></i></span>
-                  <span class="chip">In development</span>
-                </div>
-                <div>
-                  <h3>Split &amp; Extract PDF</h3>
-                  <p>Pull out page ranges or split a PDF into separate files.</p>
-                </div>
-                <div class="card-foot"><span class="soon"><i data-icon="clock" data-size="16"></i> Coming soon</span></div>
-              </article>
-            </div>
-          </section>
-
-          <section class="panel panel-tint" aria-labelledby="voteTitle">
-            <h2 id="voteTitle" class="panel-title">What should we build next?</h2>
-            <p class="vote-sub">Pick the tool you would use most.</p>
-            <div class="vote-grid">
-              <button type="button" class="vote-btn" data-action="vote" data-tool-name="Invoice &amp; Quotation"><span>Invoice &amp; Quotation</span><i data-icon="thumbs-up" data-size="16"></i></button>
-              <button type="button" class="vote-btn" data-action="vote" data-tool-name="Payment Voucher"><span>Payment Voucher</span><i data-icon="thumbs-up" data-size="16"></i></button>
-              <button type="button" class="vote-btn" data-action="vote" data-tool-name="Compress PDF"><span>Compress PDF</span><i data-icon="thumbs-up" data-size="16"></i></button>
-              <button type="button" class="vote-btn" data-action="vote" data-tool-name="Sign &amp; Company Chop"><span>Sign &amp; Company Chop</span><i data-icon="thumbs-up" data-size="16"></i></button>
-            </div>
-            <p id="voteFeedback" class="vote-status" role="status" aria-live="polite"></p>
           </section>
         </div>
 
-        <aside class="aside" aria-label="Support and information">
+        <aside class="aside" aria-label="Information">
           <!-- AD SLOT (rectangle 300x250): add the AdSense snippet here only AFTER approval. -->
           <div class="panel">
             <h2 class="panel-title"><i data-icon="shield-check" class="icon-ok"></i>Your data</h2>
             <p class="panel-text">Working data stays in this tab's memory and clears after 30 minutes of inactivity, or when you close the tab.</p>
             <button type="button" class="link-btn" data-action="open-modal" data-modal="securityModal">Read the details</button>
-          </div>
-          <div class="panel">
-            <h2 class="panel-title"><i data-icon="heart" class="icon-accent"></i>Saved you time?</h2>
-            <p class="panel-text">Every tool is free. An optional tip helps cover the yearly domain renewal.</p>
-            <button type="button" class="btn" data-action="open-modal" data-modal="kopiModal">Support MyBizTools</button>
           </div>
         </aside>
       </div>
@@ -203,7 +128,6 @@
       <span>&copy; 2026 MyBizTools — independent business tools for Malaysia. Reference tools only, not tax or accounting advice.</span>
       <span class="footer-links">
         <button type="button" class="link-btn" data-action="open-modal" data-modal="securityModal">Data privacy &amp; FAQ</button>
-        <button type="button" class="link-btn" data-action="open-modal" data-modal="kopiModal">Support MyBizTools</button>
       </span>
     </div>
   </footer>
@@ -246,27 +170,6 @@
       </div>
       <div class="modal-foot">
         <button type="button" class="btn" data-action="close-modal">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================== MODAL: SUPPORT (TIP JAR) ===================== -->
-  <div id="kopiModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="kopiTitle" data-modal-root hidden>
-    <div class="modal-box narrow">
-      <div class="modal-head">
-        <h2 id="kopiTitle"><i data-icon="heart"></i>Support MyBizTools</h2>
-        <button type="button" class="icon-btn" data-action="close-modal" aria-label="Close"><i data-icon="x" data-size="20"></i></button>
-      </div>
-      <div class="modal-body">
-        <p>MyBizTools is built and maintained independently in Malaysia, and every tool is free. If a tool saved you time, an optional tip helps cover the yearly domain renewal. Tips are a thank-you for tools you have already used, not a purchase.</p>
-        <div class="tip-grid" role="group" aria-label="Tip amount">
-          <button type="button" class="tip-option" id="kopi-10" data-action="kopi-amount" data-amount="10" aria-pressed="true"><span class="tip-amount">RM 10</span></button>
-          <button type="button" class="tip-option" id="kopi-20" data-action="kopi-amount" data-amount="20" aria-pressed="false"><span class="tip-amount">RM 20</span></button>
-          <button type="button" class="tip-option" id="kopi-50" data-action="kopi-amount" data-amount="50" aria-pressed="false"><span class="tip-amount">RM 50</span></button>
-        </div>
-        <button type="button" id="kopiSubmitBtn" class="btn btn-primary" data-action="kopi-checkout">Continue to secure checkout</button>
-        <p id="kopiNote" class="tip-note" role="status"></p>
-        <p class="tip-small">Optional. Payment handled by Stripe.</p>
       </div>
     </div>
   </div>
@@ -337,7 +240,7 @@
     </div>
   </template>
 
-  <script src="icons.js"></script>
-  <script src="app.js"></script>
+  <script src="icons.js?v=20261211a"></script>
+  <script src="app.js?v=20261211a"></script>
 </body>
 </html>
