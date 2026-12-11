@@ -4,14 +4,9 @@
 (function () {
   'use strict';
 
-  /* ---------- CONFIG: fill these in when ready ---------- */
+  /* ---------- CONFIG ---------- */
   const CONFIG = {
-    APP_VERSION: '2026.11.02-b',
-    // Stripe Payment Links, one per tip amount. Leave '' until your Stripe account is approved.
-    // Format: 'https://buy.stripe.com/xxxxxxxx'
-    STRIPE_LINKS: { 10: '', 20: '', 50: '' },
-    // Optional: a Google Form (or similar) link where visitors suggest the next tool. Leave '' to disable.
-    VOTE_FORM_URL: '',
+    APP_VERSION: '2026.12.11-a',
     IDLE_CLEAR_MS: 30 * 60 * 1000,
     MAX_LOG_ENTRIES: 200
   };
@@ -265,33 +260,9 @@
   }
 
   /* =====================================================
-   * SEARCH + CATEGORY FILTER (combined)
+   * URL HELPER — kept for future external links
    * ===================================================== */
-  let currentCategory = 'all';
-
-  function applyFilters() {
-    const q = $('toolSearch').value.trim().toLowerCase();
-    let visibleTotal = 0;
-    document.querySelectorAll('.tool-card').forEach((card) => {
-      const catOk = currentCategory === 'all' || card.dataset.cat === currentCategory;
-      const text = (card.dataset.name + ' ' + card.textContent).toLowerCase();
-      const show = catOk && (q === '' || text.includes(q));
-      card.hidden = !show;
-      if (show) visibleTotal++;
-    });
-    document.querySelectorAll('.suite-section').forEach((sec) => {
-      sec.hidden = sec.querySelectorAll('.tool-card:not([hidden])').length === 0;
-    });
-    $('noResults').hidden = visibleTotal > 0;
-  }
-
-  function setCategory(cat) {
-    currentCategory = cat;
-    document.querySelectorAll('[data-action="set-category"]').forEach((btn) => {
-      btn.setAttribute('aria-pressed', String(btn.dataset.cat === cat));
-    });
-    applyFilters();
-  }
+  function validLink(url) { return typeof url === 'string' && /^https:\/\/[^\s]+$/.test(url); }
 
   /* =====================================================
    * THEME — follows the device until the visitor picks one
@@ -327,43 +298,6 @@
     const onDeviceChange = () => { if (!storedTheme()) updateThemeButtons(); };
     if (darkQuery.addEventListener) darkQuery.addEventListener('change', onDeviceChange);
     else if (darkQuery.addListener) darkQuery.addListener(onDeviceChange);
-  }
-
-  /* =====================================================
-   * TIP JAR — real Stripe Payment Links, or an honest "not open yet"
-   * ===================================================== */
-  let kopiAmount = 10;
-
-  function validLink(url) { return typeof url === 'string' && /^https:\/\/[^\s]+$/.test(url); }
-
-  function updateKopiUI() {
-    [10, 20, 50].forEach((v) => {
-      $('kopi-' + v).setAttribute('aria-pressed', String(v === kopiAmount));
-    });
-    const ready = validLink(CONFIG.STRIPE_LINKS[kopiAmount]);
-    $('kopiSubmitBtn').disabled = !ready;
-    $('kopiSubmitBtn').textContent = ready ? 'Tip RM ' + kopiAmount + ' securely' : 'Tip jar opens soon';
-    $('kopiNote').textContent = ready ? 'You will be taken to Stripe\'s secure checkout.' : 'The tip jar is not open yet. Thank you for the thought!';
-  }
-
-  function kopiCheckout() {
-    const link = CONFIG.STRIPE_LINKS[kopiAmount];
-    if (!validLink(link)) return;
-    window.open(link, '_blank', 'noopener,noreferrer');
-    closeModal();
-  }
-
-  /* =====================================================
-   * PHASE 2 SUGGESTIONS — honest: only claims what really happens
-   * ===================================================== */
-  function suggestTool(name) {
-    const fb = $('voteFeedback');
-    if (validLink(CONFIG.VOTE_FORM_URL)) {
-      window.open(CONFIG.VOTE_FORM_URL, '_blank', 'noopener,noreferrer');
-      fb.textContent = 'Opening the suggestion form for "' + name + '"';
-    } else {
-      fb.textContent = 'Suggestions open soon. Thanks for your interest in "' + name + '".';
-    }
   }
 
   /* =====================================================
@@ -461,23 +395,17 @@
       case 'go-home': ev.preventDefault(); goHome(); break;
       case 'open-modal': openModal(el.dataset.modal); break;
       case 'close-modal': closeModal(); break;
-      case 'set-category': setCategory(el.dataset.cat); break;
       case 'set-theme': setTheme(el.dataset.themeValue); break;
-      case 'kopi-amount': kopiAmount = Number(el.dataset.amount); updateKopiUI(); break;
-      case 'kopi-checkout': kopiCheckout(); break;
-      case 'vote': suggestTool(el.dataset.toolName); break;
       case 'purge': Session.clear('you pressed Clear memory'); break;
       case 'download-receipt': downloadReceipt(); break;
     }
   });
 
-  $('toolSearch').addEventListener('input', applyFilters);
   window.addEventListener('hashchange', route);
   window.addEventListener('pagehide', () => Session.clear('you left or closed the page'));
 
   /* ---------- Boot ---------- */
   Session.record('Ready. Nothing is held in this tab\'s memory yet.');
-  updateKopiUI();
   updateThemeButtons();
   refreshIcons();
   route();

@@ -25,7 +25,6 @@
   --ok: #146C43;
   --ok-bg: #E6F4EC;
   --chip-bg: #EEF1F5;
-  --tint-border: #C9D6F5;
   --input-border: #7B8696;
   --danger: #B42318;
   --overlay: rgba(15, 23, 42, 0.55);
@@ -45,7 +44,6 @@
     --ok: #4ADE80;
     --ok-bg: #12301F;
     --chip-bg: #1E2733;
-    --tint-border: #2C4166;
     --input-border: #6B7788;
     --danger: #F97066;
     --overlay: rgba(0, 0, 0, 0.65);
@@ -65,7 +63,6 @@
   --ok: #4ADE80;
   --ok-bg: #12301F;
   --chip-bg: #1E2733;
-  --tint-border: #2C4166;
   --input-border: #6B7788;
   --danger: #F97066;
   --overlay: rgba(0, 0, 0, 0.65);
@@ -95,10 +92,6 @@ button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
 .num { font-variant-numeric: tabular-nums; }
 
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-}
 .skip-link {
   position: absolute; left: 12px; top: -100px; z-index: 100;
   background: var(--surface); color: var(--text);
@@ -176,25 +169,6 @@ button { cursor: pointer; }
 .lede { margin-top: 8px; color: var(--muted); font-size: 14px; }
 .lede .icon { color: var(--ok); vertical-align: -3px; margin-right: 6px; }
 .lede .link-btn { margin-left: 6px; }
-.search { flex: 1 1 300px; max-width: 380px; position: relative; }
-.search .icon { position: absolute; left: 14px; top: 13px; color: var(--muted); pointer-events: none; }
-.search input {
-  width: 100%; height: 44px; padding: 0 14px 0 42px;
-  border: 1px solid var(--input-border); border-radius: 8px;
-  background: var(--surface); color: var(--text); font-size: 14px;
-}
-.search input::placeholder { color: var(--faint); }
-
-.tabs { margin-top: 24px; border-bottom: 1px solid var(--border); display: flex; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  min-height: 44px; padding: 0 4px; margin-right: 20px; flex-shrink: 0; white-space: nowrap;
-  border: 0; border-bottom: 2px solid transparent;
-  background: transparent; color: var(--muted);
-  font-weight: 600; font-size: 14px;
-}
-.tab:hover { color: var(--text); }
-.tab[aria-pressed="true"] { border-bottom-color: var(--accent); color: var(--accent); }
 
 /* ---------- Home layout ---------- */
 .layout { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; padding-top: 28px; }
@@ -206,7 +180,6 @@ button { cursor: pointer; }
   font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--muted);
 }
-.empty-note { color: var(--muted); font-size: 14px; }
 
 .card-grid { display: flex; flex-wrap: wrap; gap: 16px; }
 .card {
@@ -231,33 +204,12 @@ button { cursor: pointer; }
 .card h3 { font-size: 16px; font-weight: 700; }
 .card p { margin-top: 6px; font-size: 14px; color: var(--muted); }
 .card-foot { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); }
-.soon { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); font-size: 14px; }
 
 .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
-.panel-tint { background: var(--accent-subtle); border-color: var(--tint-border); }
-.panel-tint .vote-btn { background: var(--surface); }
-.panel-tint .vote-btn:hover { background: var(--bg); }
 .panel-title { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; }
 .panel-title .icon-ok { color: var(--ok); }
-.panel-title .icon-accent { color: var(--accent); }
 .panel-text { margin-top: 8px; font-size: 14px; color: var(--muted); }
 .panel .link-btn { display: inline-block; margin-top: 12px; font-size: 14px; }
-.panel .btn { margin-top: 14px; }
-
-.vote-sub { margin: 4px 0 14px; font-size: 14px; color: var(--muted); }
-.vote-grid { display: flex; flex-wrap: wrap; gap: 12px; }
-.vote-btn {
-  flex: 1 1 200px;
-  display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  min-height: 44px; padding: 8px 14px;
-  border: 1px solid var(--input-border); border-radius: 8px;
-  background: transparent; color: var(--text);
-  font-size: 14px; font-weight: 600; text-align: left;
-}
-.vote-btn .icon { color: var(--muted); }
-.vote-btn:hover { background: var(--accent-subtle); }
-.vote-status { margin-top: 12px; font-size: 14px; color: var(--muted); }
-.vote-status:empty { display: none; }
 
 /* ---------- Tool view ---------- */
 .tool-head { padding-top: 28px; }
@@ -329,7 +281,6 @@ main { flex: 1; width: 100%; }
   background: var(--surface); color: var(--text);
   border: 1px solid var(--border); border-radius: 12px; padding: 24px;
 }
-.modal-box.narrow { max-width: 440px; }
 .modal-head {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding-bottom: 12px; border-bottom: 1px solid var(--border);
@@ -359,19 +310,6 @@ main { flex: 1; width: 100%; }
 }
 .log-note { margin-top: 8px; font-size: 12px; color: var(--faint); }
 
-.tip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.tip-option {
-  min-height: 52px; padding: 10px 6px;
-  border: 1px solid var(--input-border); border-radius: 8px;
-  background: transparent; color: var(--text); text-align: center;
-}
-.tip-option:hover { background: var(--accent-subtle); }
-.tip-option[aria-pressed="true"] { border: 2px solid var(--accent); background: var(--accent-subtle); }
-.tip-amount { display: block; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
-.tip-label { display: block; font-size: 12px; color: var(--muted); }
-.tip-note { text-align: center; font-size: 13px; }
-.tip-small { text-align: center; font-size: 12px; color: var(--faint); margin-top: -8px; }
-
 /* ---------- 404 ---------- */
 .notfound { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
 .notfound .panel { max-width: 440px; width: 100%; padding: 32px; text-align: center; }
@@ -391,7 +329,6 @@ main { flex: 1; width: 100%; }
   .header-actions { gap: 8px; }
   .page-title { font-size: 25px; }
   .intro { padding-top: 24px; }
-  .search { max-width: none; }
   .aside { max-width: none; }
   .form-card, .result-card { padding: 20px; }
 }
